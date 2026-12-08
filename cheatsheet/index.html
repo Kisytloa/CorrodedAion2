@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Antisèche Corroded</title>
+<meta name="description" content="Antisèche de Corroded Decontamination Facility (Aion 2) : Klawfly, Blatt et Bargott sur une seule image.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Poster 2400px : bandeau titre, 3 colonnes à rail de PV (une par boss). Thème sombre unique (lu à côté du jeu). */
+:root{
+  --bg:#1a1c1d;--panel:#26292a;--panel2:#2e3233;--line:#3a3f40;--ink:#eceeea;--muted:#a6aca8;
+  --acc:#9be15d;--gold:#f2cf3c;--cyan:#4fd1ff;--red:#ff5a4a;--blue:#4aa8ff;--violet:#b98cff;--green:#3fd77a;--orange:#ff9a4a;--note:#9a86d6;
+  --f-title:"Oswald","Arial Narrow",Impact,sans-serif;--f-body:"Golos Text","Segoe UI",system-ui,sans-serif;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body)}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:rgba(18,20,20,.92);border-bottom:1px solid var(--line);font:600 13px var(--f-body)}
+.bar a,.bar button{color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;font:inherit;cursor:pointer}
+.bar a:hover,.bar button:hover{border-color:var(--muted)}
+.bar span{color:var(--muted);font-weight:500}
+.viewport{overflow:hidden;padding:12px 0 24px}
+.viewport.full{overflow-x:auto}
+#poster{width:2400px;transform-origin:0 0;position:relative;padding:28px 40px 30px;background:radial-gradient(60% 50% at 8% 6%,rgba(155,225,93,.12),transparent 60%),radial-gradient(50% 40% at 92% 4%,rgba(255,122,32,.10),transparent 60%),linear-gradient(180deg,#212425,#181a1b);overflow:hidden}
+#poster::before{content:"";position:absolute;right:0;top:0;width:620px;height:400px;background:url(../img/banniere.webp) 50% 30%/cover no-repeat;opacity:.5;-webkit-mask-image:radial-gradient(120% 100% at 100% 0,#000 35%,transparent 75%);mask-image:radial-gradient(120% 100% at 100% 0,#000 35%,transparent 75%)}
+
+/* en-tête */
+.head{position:relative;display:grid;justify-items:center;gap:10px;margin-bottom:22px}
+.title{display:flex;align-items:center;gap:16px;padding:6px 26px;border-left:2px solid var(--acc);border-right:2px solid var(--acc)}
+.title b{font:700 46px/1 var(--f-title);color:var(--acc);letter-spacing:.01em}
+.title .pl{display:flex;align-items:center;gap:6px;font:700 30px var(--f-title);color:var(--ink)}
+.title svg{width:30px;height:30px}
+.modes{display:flex;gap:22px}
+.mode{display:grid;gap:2px;padding:4px 16px;border-left:2px solid var(--c);border-right:2px solid var(--c)}
+.mode small{font:600 15px var(--f-title);letter-spacing:.06em;color:var(--c);text-transform:uppercase}
+.mode span{font:600 20px var(--f-title);color:var(--ink)}
+.mode span em{font-style:normal;color:var(--c)}
+.prep{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font:500 14px var(--f-body);color:var(--muted)}
+.prep span{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.prep b{color:var(--ink)}
+
+/* colonnes */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.cols>div{display:flex;flex-direction:column;min-width:0}
+.cols>div>.panel{flex:1}
+.colh{display:flex;justify-content:center;margin-bottom:-16px;position:relative;z-index:2}
+.colh div{display:flex;align-items:center;gap:10px;background:#1d2021;border:1px solid var(--line);border-radius:12px;padding:6px 16px;font:700 22px var(--f-title);letter-spacing:.04em}
+.colh i{width:30px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 14px var(--f-title);font-style:normal;color:#1a1a1a;background:var(--c)}
+.colh small{font:500 14px var(--f-body);color:var(--muted);letter-spacing:0}
+.panel{position:relative;background:var(--panel);border-radius:26px;padding:36px 20px 22px 74px}
+.panel::before{content:"";position:absolute;left:28px;top:30px;bottom:26px;width:10px;border-radius:5px;background:linear-gradient(180deg,var(--c) 0%,color-mix(in srgb,var(--c) 60%,#000) 60%,#3a4040 100%)}
+.blk{position:relative;margin-bottom:20px}
+.blk:last-child{margin-bottom:0}
+.hp{position:absolute;left:-62px;top:-2px;min-width:52px;height:34px;padding:0 6px;display:grid;place-items:center;background:#1d2021;border:2px solid var(--c);border-radius:9px;font:700 21px var(--f-title);color:var(--ink);z-index:1}
+.hp.ic{font-size:18px}
+.hp .ph{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font:700 10px var(--f-body);color:#111;background:var(--c);border-radius:3px;padding:1px 4px;white-space:nowrap}
+.blk h3{margin:0 0 4px;font:600 25px/1.15 var(--f-title);color:var(--c);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.blk h3 .tag{font:600 11px var(--f-body);color:#1a1a1a;background:var(--gold);border-radius:5px;padding:2px 6px}
+.blk h3 .tag.st{background:var(--red);color:#fff}
+.blk h4{margin:8px 0 2px;font:700 13.5px var(--f-body);text-decoration:underline;text-underline-offset:3px}
+.lead{margin:0 0 4px;font:500 13.5px/1.42 var(--f-body)}
+ul,ol{margin:0;padding-left:16px;font:13px/1.42 var(--f-body)}
+li{margin:1px 0}
+li::marker{color:var(--muted)}
+b,strong{font-weight:700}
+.note{font-size:12px;color:var(--note);margin:3px 0 0}
+.k-bl{color:var(--gold);font-weight:700}.k-ep{color:var(--cyan);font-weight:700}.k-x{color:var(--red);font-weight:700}
+.k-r{color:var(--red);font-weight:700}.k-b{color:var(--blue);font-weight:700}.k-v{color:var(--violet);font-weight:700}.k-g{color:var(--green);font-weight:700}.k-o{color:var(--orange);font-weight:700}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.th{position:relative;margin:0;width:170px;aspect-ratio:16/9;border:2px solid #474d4e;border-radius:6px;overflow:hidden;background:#000}
+.th.w{width:230px}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th figcaption{position:absolute;left:0;bottom:0;right:0;padding:2px 6px;font:600 11px var(--f-body);background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff}
+.dg{margin:0;width:170px;border-radius:6px;overflow:hidden;border:2px solid #474d4e;background:#111}
+.dg.big{width:230px}
+.dg img{display:block;width:100%}
+.dg figcaption{font:600 10.5px var(--f-body);color:var(--muted);text-align:center;padding:3px 2px;background:#1d2021}
+.gold{border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:12px;padding:9px 12px 10px;background:color-mix(in srgb,var(--c) 7%,var(--panel2))}
+.gold h4{margin:0 0 3px;text-decoration:none;color:var(--c);font:600 16px var(--f-title);letter-spacing:.03em;text-transform:uppercase}
+.foot{display:flex;justify-content:space-between;gap:18px;margin-top:20px;font:500 12.5px var(--f-body);color:var(--muted)}
+.foot .leg{display:flex;gap:16px;flex-wrap:wrap}
+.foot .leg span{display:flex;align-items:center;gap:6px}
+.foot i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sig{position:absolute;left:40px;top:24px;font:500 11px/1.4 var(--f-body);color:#b7bdb9;opacity:.8}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">← Grimoire de Corroded</a><button type="button" id="fit">Taille réelle</button><a href="antiseche-corroded.png" download="antiseche-corroded.png" target="_blank" rel="noopener">⬇ Image PNG</a><span>Antisèche · Corroded Decontamination Facility · Aion 2</span></div>
+<div class="viewport" id="vp">
+<div id="poster">
+  <div class="sig">Grimoire de Corroded<br>Sources : guidemmo.com (Iruminati)</div>
+  <div class="head">
+    <div class="title"><span class="pl"><svg viewBox="0 0 24 24" fill="#eceeea" aria-hidden="true"><circle cx="9" cy="7" r="3.2"/><path d="M2.5 19c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6z"/><circle cx="17" cy="8" r="2.6" opacity=".7"/><path d="M15.6 13.6c3.2-.4 5.4 1.4 5.9 4.6h-4.4c-.2-1.8-.7-3.3-1.5-4.6z" opacity=".7"/></svg>10</span><b>Corroded Decontamination Facility</b></div>
+    <div class="modes">
+      <div class="mode" style="--c:#4aa8ff"><small>Raid événementiel</small><span>Stats normalisées <em>· pas de GS minimum</em></span></div>
+      <div class="mode" style="--c:#9be15d"><small>Mini-boss</small><span>Klawfly <em>puis</em> Blatt</span></div>
+      <div class="mode" style="--c:#ff9a4a"><small>Boss final</small><span>Bargott <em>· 10 joueurs</em></span></div>
+    </div>
+    <div class="prep"><span>Ce sont les <b>stacks</b> qui tuent : <b>dissipations</b> régulières</span><span><b>Potions jaunes</b> sur chaque boss</span><span><b>Marqueurs 1 à 8</b> fixés avant le pull</span></div>
+  </div>
+
+  <div class="cols">
+  <!-- ===== KLAWFLY ===== -->
+  <div style="--c:#9be15d">
+    <div class="colh"><div><i>B1</i>DEVOURING KLAWFLY <small>· poison</small></div></div>
+    <div class="panel">
+      <section class="blk"><div class="hp ic">⚔</div>
+        <h3>Bases du combat</h3>
+        <p class="lead">Le danger : le <b>cumul des stacks de poison</b> et la mécanique principale. Dès <b>50 %</b> : <span class="k-r">enragé</span>, pluie de poison passive sur toute la carte + petits adds.</p>
+        <h4>Attaques</h4>
+        <ul><li><b>Pluie de poison</b> : <b>répartis</b> sur la carte, jamais 2 poisons au même endroit (one-shot). Petits cercles sur place · CàC autour du boss, distances plus loin · se <span class="k-bl">bloque</span></li><li><b>Toiles</b> : saute au bord, agrippe tout le monde → <b>courir / dash à l'opposé</b>. Dès 50 % : zone rouge au bout des fils, <span class="k-x">ni blocage ni EP</span> → <b>ne pas se stacker</b></li><li><b>AoE</b> : moitié de carte puis toute la zone → <span class="k-ep">esquive parfaite</span> quand la zone disparaît, ou sortir · CàC : <span class="k-bl">bloquer</span></li><li><b>Laser</b> (après ~75 %) : pivote de 90° → <b>directement derrière</b>, fenêtre de burst</li><li><b>Poursuite</b> (après ~75 %) : s'enterre et chasse un joueur → il kite puis <b>revient au centre</b> · frappe devant et derrière en sortant</li></ul>
+        <div class="thumbs"><figure class="th"><img src="../img/boss-1-attaque-pluie.webp" alt=""><figcaption>Pluie : se répartir</figcaption></figure><figure class="th"><img src="../img/boss-1-attaque-toile.webp" alt=""><figcaption>Toiles : courir à l'opposé</figcaption></figure><figure class="th"><img src="../img/boss-1-attaque-aoe.webp" alt=""><figcaption>AoE : EP ou sortir</figcaption></figure></div>
+      </section>
+      <section class="blk"><div class="hp">80</div>
+        <h3>Les pierres <span class="tag">+ 20 %</span></h3>
+        <ul><li>4 joueurs <b>numérotés</b> : il saute sur eux dans l'ordre</li><li>Les numérotés se placent sur les pierres pour les <b>casser</b>, mais on en <b>garde UNE</b></li><li>AoE <span class="k-x">one-shot</span> → <b>tout le monde derrière la pierre restante</b></li><li>Sortir ~<b>1,5 s</b> avant la fin du cast et <b>partir vite</b> : la pierre explose</li></ul>
+        <p class="note">(pierre non cassée = zone de poison pour le reste du combat)</p>
+        <div class="thumbs"><figure class="th w"><img src="../img/boss-1-mecanique-callioux.webp" alt=""><figcaption>Se cacher derrière la pierre</figcaption></figure></div>
+      </section>
+      <section class="blk"><div class="hp">50<span class="ph">ENRAGÉ</span></div>
+        <h3>Les orbes</h3>
+        <div class="row"><div>
+        <ul><li>TP au milieu, orbes autour → <b>placement en losange</b></li><li>Ordre fixé par les <b>marqueurs 1 à 8</b></li><li>Une orbe prise → les autres passent <span class="k-o">orange</span> : <b>attendre le <span class="k-v">violet</span></b></li><li>Orbe orange prise = <span class="k-x">−80 % PV</span> à tout le raid (dégâts fixes)</li><li>Une orbe touche le mur = <span class="k-x">WIPE</span> · 2 orbes près du mur : les prendre et encaisser</li><li>La pluie continue : <b>la survie d'abord</b></li></ul>
+        <p class="note">(morts : les premiers numéros prennent les dernières orbes)</p>
+        </div><figure class="dg"><img src="../img/placement-boss-1.webp" alt="Placement en losange, marqueurs 1 à 8"><figcaption>Losange 1 → 8</figcaption></figure></div>
+      </section>
+      <div class="blk gold"><h4>Règles d'or</h4><ul><li>Toujours répartis, jamais deux poisons au même endroit</li><li>Toiles : courir à l'opposé · après 50 % ne pas se stacker</li><li>Pierres : en garder une, se cacher, puis partir vite</li><li>Orbes : une à la fois, attendre le violet, aucune au mur</li></ul></div>
+    </div>
+  </div>
+
+  <!-- ===== BLATT ===== -->
+  <div style="--c:#ff6a7a">
+    <div class="colh"><div><i>B2</i>BLACK BLOOD BLATT <small>· saignement</small></div></div>
+    <div class="panel">
+      <section class="blk"><div class="hp ic">⚔</div>
+        <h3>Bases du combat</h3>
+        <div class="row"><div>
+        <p class="lead">Saignement-poison à <b>dissiper</b> régulièrement. Même rotation jusqu'à la fin, <b>placement fixe en 4 duos</b>.</p>
+        <h4>Attaques</h4>
+        <ul><li><b>Charge + Cône</b> : charge sa cible puis cône à 180° · CàC : <span class="k-bl">bloquer</span> la charge</li><li><b>Zikel</b> : 3 lignes, puis <b>1 ligne par joueur entre 15 et 30 m</b> → distances : <b>rentrer à moins de 15 m</b> · CàC <span class="k-bl">bloquent</span>, distances non</li><li><b>Yeux rouges</b> : 2 <span class="k-r">yeux</span> (1 CàC, 1 distance) → CàC <b>collés à l'œil CàC</b>, <span class="k-bl">blocage</span>, rester dans la safe zone · l'œil distance <b>s'éloigne</b></li><li><b>Cross + Grab</b> : dash sur un distance, frappe en croix, puis grosse attaque qui attire au CàC</li></ul>
+        </div><figure class="dg"><img src="../img/placement-boss-2.webp" alt="Placement en 4 duos"><figcaption>4 duos</figcaption></figure></div>
+        <h4>Après la 1re mécanique</h4>
+        <ul><li><b>Cercles + Draupnir</b> : 2 grands cercles → <span class="k-x">personne d'autre dedans</span>, s'éloigner, puis <b>sauter</b> la vague</li><li><b>In Out</b> : 4 cercles vers le boss → <b>dash dehors</b> juste après le cercle extérieur à toi · débuff <span class="k-v">violet</span> = météorite</li></ul>
+        <div class="thumbs"><figure class="th"><img src="../img/boss-2-attaque-zikel.webp" alt=""><figcaption>Zikel : moins de 15 m</figcaption></figure><figure class="th"><img src="../img/boss-2-attaque-yeux.webp" alt=""><figcaption>Yeux rouges</figcaption></figure><figure class="th"><img src="../img/boss-2-attaque-in-out.webp" alt=""><figcaption>In Out</figcaption></figure></div>
+      </section>
+      <section class="blk"><div class="hp">75</div>
+        <h3>Tentacules <span class="tag">+ 20 %</span></h3>
+        <p class="lead">Retour au milieu avec une croix · garder le placement.</p>
+        <ol><li>Voiceline : son <b>1er mot = la couleur</b> (« <span class="k-r">Red</span> blood… » → <span class="k-r">rouge</span> puis <span class="k-v">violet</span>)</li><li><b>Projectile</b> sur tout le monde : esquiver</li><li>Prendre la tentacule <b>de cette couleur</b> → tu survis à l'AoE <span class="k-x">one-shot</span></li><li>2e projectile</li><li>Prendre la tentacule <b>de l'autre couleur</b></li></ol>
+        <p class="note">(mauvaise couleur sur toi : prends le projectile pour retirer le buff)</p>
+        <div class="thumbs"><figure class="th w"><img src="../img/boss-2-mecanique-tentacules.webp" alt=""><figcaption>Tentacules rouges et violettes</figcaption></figure></div>
+      </section>
+      <section class="blk"><div class="hp">50</div>
+        <h3>Zone bleue</h3>
+        <div class="row"><div>
+        <p class="lead">Retour au centre avec une <b>CROSS</b>, placement initial. Zones <span class="k-b">bleues</span> + un monstre au milieu, <b>2 fois</b> :</p>
+        <ol><li>Sur le <b>bord extérieur</b> de ton cercle</li><li>L'attaque part → <b>rentrer</b> vers l'intérieur</li><li><b>Devant le monstre</b> pour absorber le projectile (le plus bas en PV : remonte full)</li></ol>
+        <ul><li>Tuer le monstre à <b>2 s ou moins</b> de la fin du cast = <span class="k-g">invulnérable</span> pendant l'AoE</li><li>Le garder <b>bas</b> (~20 %, 5 à 10 coups)</li><li>Missile sur le monstre = +50 % PV · plus de 100 % = <span class="k-x">explosion</span></li></ul>
+        </div><figure class="dg big"><img src="../img/placement-boss-2-1.webp" alt="Zone bleue : se placer devant le monstre"><figcaption>Rentrer, puis devant le monstre</figcaption></figure></div>
+      </section>
+      <div class="blk gold"><h4>Règles d'or</h4><ul><li>Zikel : rentrer à moins de 15 m</li><li>Tentacules : le 1er mot de la voiceline donne la couleur</li><li>Zone bleue : tuer le monstre à 2 s ou moins de la fin du cast</li></ul></div>
+    </div>
+  </div>
+
+  <!-- ===== BARGOTT ===== -->
+  <div style="--c:#ff9a4a">
+    <div class="colh"><div><i>F</i>TERMINATOR BARGOTT <small>· brûlures</small></div></div>
+    <div class="panel">
+      <section class="blk"><div class="hp ic">⚔</div>
+        <h3>Bases du combat</h3>
+        <p class="lead">Brûlures : <b>Clercs et Aèdes dissipent</b>, potions jaunes. Après la 1re méca : <b>marteaux</b> <span class="k-x">non blocables</span> sur les cases. Dès <b>50 %</b> : <span class="k-o">enflammé</span>, plus rapide et plus fort.</p>
+        <h4>Attaques</h4>
+        <ul><li><b>AoE ×3</b> : CàC, CàC plus large, puis distance → <span class="k-g">safe au CàC</span> ou très loin</li><li><b>Zone de feu</b> : vague à <b>sauter</b> → <b>coller au mur</b> pour poser tes 3 zones loin → revenir · la fois suivante : <b>un autre bord</b> (le Draupnir fait exploser les anciennes)</li><li><b>Split Damage</b> : gauche du boss, droite, centre → <b>un max de joueurs</b> par zone · le plus loin est grab : <b>pas un Clerc</b></li><li><b>Roulades</b> : le plus loin, puis le plus proche · se <span class="k-bl">bloque</span></li><li><b>Laser</b> : se tape le ventre → balayage 180° quasi <span class="k-x">one-shot</span> · se <span class="k-bl">bloque</span></li><li><b>Blind + Orbes</b> : <b>dos au boss</b>, puis courir <b>à gauche</b></li><li><b>Épées + Bombes</b> : aller sur les bombes, <b>bouger doucement</b>, ne projeter personne hors de l'arène</li><li><b>Trous noirs</b> : 2 trous qui attirent et ralentissent → s'en écarter</li></ul>
+        <div class="thumbs"><figure class="th"><img src="../img/boss-3-attaque-2-zone-de-feu-sink.webp" alt=""><figcaption>Zone de feu : au mur</figcaption></figure><figure class="th"><img src="../img/boss-3-attaque-4-laser.webp" alt=""><figcaption>Laser 180°</figcaption></figure><figure class="th"><img src="../img/boss-3-attaque-6-epee-bombes.webp" alt=""><figcaption>Épées + bombes</figcaption></figure></div>
+      </section>
+      <section class="blk"><div class="hp">80</div>
+        <h3>Les bombes <span class="tag">+ 25 %</span></h3>
+        <div class="row"><div>
+        <ul><li>8 numéros, bombes partout : il roule sur les joueurs <b>dans l'ordre</b> → le faire rouler sur <b>toutes les bombes</b></li><li>Dès le début : <b>rush DEVANT le boss</b>, lire son numéro, prendre sa case</li><li>Placements fixes : marchent pour les 3 dispositions</li><li>Le <b>1</b> reste au CàC avant la méca · 6, 7, 8 peuvent taper un peu</li><li>Un mort : roulade de plus sur le 8 → le ramener <b>au centre</b></li><li>Le <b>8</b> dash vers l'intérieur, en diagonale</li></ul>
+        </div><figure class="dg big"><img src="../img/148.webp" alt="Placement des bombes 1-4-8"><figcaption>Placement 1-4-8</figcaption></figure></div>
+      </section>
+      <section class="blk"><div class="hp">50<span class="ph">ENFLAMMÉ</span></div>
+        <h3>La plateforme</h3>
+        <ul><li>TP sur la plateforme, attire tout le monde, <b>shotguns</b> en continu</li><li>Ramasser une bombe (touche action) → <b>bord de l'arène face au boss</b> → viser → lancer · <b>8 bombes</b></li><li><b>Clercs</b> près du boss (dissiper, soigner) · <b>DPS</b> sur les bombes éloignées</li><li>Marteaux et poison continuent : <b>la survie d'abord</b> · mourir = bombe perdue</li></ul>
+        <div class="thumbs"><figure class="th w"><img src="../img/boss-3-mecanique-2-50.webp" alt=""><figcaption>Lancer les bombes sur le boss</figcaption></figure><figure class="th w"><img src="../img/boss-3-mecanic-1-bombes.webp" alt=""><figcaption>Bombes : chacun sa case</figcaption></figure></div>
+      </section>
+      <div class="blk gold"><h4>Règles d'or</h4><ul><li>Zones de feu au mur, puis un autre bord la fois suivante</li><li>Blind : dos au boss, puis courir à gauche</li><li>Bombes : rush devant le boss, lire son numéro, prendre sa case</li><li>Plateforme : 8 bombes lancées, la survie d'abord</li></ul></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="foot">
+    <div class="leg"><span><i style="background:var(--gold)"></i>Blocage</span><span><i style="background:var(--cyan)"></i>Esquive parfaite</span><span><i style="background:var(--red)"></i>Mortel / rouge</span><span><i style="background:var(--blue)"></i>Bleu</span><span><i style="background:var(--violet)"></i>Violet</span><span><i style="background:var(--orange)"></i>Orange / feu</span><span><i style="background:var(--green)"></i>Sûr</span><span><i style="background:var(--note)"></i>Remarque</span></div>
+    <div>Mécaniques, images et schémas : guide « Corroded Decontamination Facility » d'Iruminati, guidemmo.com · guide fan non officiel</div>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+ const vp=document.getElementById('vp'),po=document.getElementById('poster'),bt=document.getElementById('fit');let full=false;
+ function fit(){if(full){po.style.transform='';vp.style.height='';vp.classList.add('full');return}vp.classList.remove('full');const s=Math.min(1,vp.clientWidth/po.offsetWidth);po.style.transform='scale('+s+')';vp.style.height=(po.offsetHeight*s+36)+'px'}
+ bt.addEventListener('click',()=>{full=!full;bt.textContent=full?'Ajuster à l\'écran':'Taille réelle';fit()});
+ addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);fit();
+})();
+</script>
+</body>
+</html>
